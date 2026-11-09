@@ -72,10 +72,8 @@ class Addproductviewbody extends StatelessWidget {
                                 reviews: [],
                                 name: variables.addProductNameController.text,
                                 price: variables.addProductPriceController.text,
-                                calories:
-                                    variables.addProductCaloriesController.text,
-                                amout:
-                                    variables.addProductAmountController.text,
+                                amout: double.parse(
+                                    variables.addProductAmountController.text),
                                 image: imageFile!,
                                 code: variables
                                     .addProductProductCodeController.text
@@ -84,11 +82,14 @@ class Addproductviewbody extends StatelessWidget {
                                     .addProductDescriptionController.text,
                                 isFeature: isFeature ?? false,
                                 isOrganic: isOrganic ?? false,
-                                caloriesUnit: variables
+                                caloriesUnit: int.parse(variables
                                     .addProductProductCaloriesUnitController
-                                    .text,
-                                expirnationsMonths: variables
-                                    .addProductProductExpirationController.text,
+                                    .text),
+                                expirnationsMonths: int.parse(
+                                  variables
+                                      .addProductProductExpirationController
+                                      .text,
+                                ),
                                 rating: 0.0,
                               ));
                             }

@@ -10,10 +10,10 @@ class Addproductmodel {
   String? imageUrl;
   final bool isFeature;
   final String price;
-  final String amout;
-  final String caloriesUnit;
+  final double amout;
+  final int caloriesUnit;
   final File image;
-  final String expirnationsMonths;
+  final int expirnationsMonths;
   bool isOrganic = false;
   double rating = 0.0;
   final List<Reviewmodel> reviews;

@@ -7,13 +7,13 @@ import 'package:fruits_hub_dashboard/Core/repos/images_repo/images_repo.dart';
 import 'package:fruits_hub_dashboard/Core/services/Storage_Services.dart';
 
 class ImagesRepoImpl implements ImagesRepo {
-  final StorageServices firebaseStorageservices;
-  ImagesRepoImpl({required this.firebaseStorageservices});
+  final StorageServices supabaseStorageservices;
+  ImagesRepoImpl({required this.supabaseStorageservices});
   @override
   Future<Either<Failures, String>> uploadImage({required File file}) async {
     try {
       final String imagePath =
-          await firebaseStorageservices.uploadFile(file: file);
+          await supabaseStorageservices.uploadFile(file: file);
 
       return right(imagePath);
     } on Customexciption catch (e) {

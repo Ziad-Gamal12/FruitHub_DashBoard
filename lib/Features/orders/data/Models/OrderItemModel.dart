@@ -26,7 +26,7 @@ class OrderItemModel {
       orderProducts: (json["ordersProducts"] as List)
           .map((e) => e as Map<String, dynamic>)
           .toList(),
-      orderShippingEntity: json["shippingaddressmodel"],
+      orderShippingEntity: json["shippingaddress"],
     );
   }
 
@@ -62,7 +62,7 @@ class OrderItemModel {
     return {
       "paymentMethod": paymentMethod,
       "ordersProducts": orderProducts,
-      "shippingaddressmodel": orderShippingEntity,
+      "shippingaddress": orderShippingEntity,
       "status": status,
       "id": orderID,
       "createdAt": createdAt

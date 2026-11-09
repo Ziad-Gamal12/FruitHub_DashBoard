@@ -1,13 +1,14 @@
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:fruits_hub_dashboard/Core/errors/customExciption.dart';
 import 'package:fruits_hub_dashboard/Core/services/Storage_Services.dart';
 import 'package:fruits_hub_dashboard/constent.dart';
 import 'package:path/path.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Supabasestorageservices implements StorageServices {
-  static const fruitsImagesBucketname = "fruitsimages";
+  static const fruitsImagesBucketname = "fruits_images";
   static late Supabase supabase;
   static initSupabase() async {
     supabase = await Supabase.initialize(
@@ -22,13 +23,13 @@ class Supabasestorageservices implements StorageServices {
       final path = basename(file.path);
       await supabase.client.storage
           .from(fruitsImagesBucketname)
-          .upload("images/$path", file);
-      String url = getfileUrl(
-          bucketname: fruitsImagesBucketname, filepath: "images/$path");
+          .upload(path, file);
+      String url =
+          getfileUrl(bucketname: fruitsImagesBucketname, filepath: path);
       return url;
     } catch (e) {
       log("exeption from supabase storage service with upload file method and the problem is ${e.toString()}");
-      return e.toString();
+      throw Customexciption(message: e.toString());
     }
   }
 

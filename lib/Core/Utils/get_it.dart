@@ -17,7 +17,7 @@ void setup_getit() {
   getIt.registerSingleton<FirebaseFirestoreservices>(
       FirebaseFirestoreservices());
   getIt.registerSingleton<ImagesRepo>(
-      ImagesRepoImpl(firebaseStorageservices: Supabasestorageservices()));
+      ImagesRepoImpl(supabaseStorageservices: Supabasestorageservices()));
   getIt.registerSingleton<ProductsRepo>(ProductsRepoImpl(
       firebaseFireStoreServices: getIt<FirebaseFirestoreservices>()));
   getIt.registerSingleton<OrdersRepo>(

@@ -9,11 +9,10 @@ class AddproductEntitiy {
   String? imageUrl;
   final bool isFeature;
   final String price;
-  final String amout;
-  final String calories;
-  final String caloriesUnit;
+  final double amout;
+  final int caloriesUnit;
   final File image;
-  final String expirnationsMonths;
+  final int expirnationsMonths;
   bool isOrganic = false;
   double rating = 0.0;
   final List<Reviewsentity> reviews;
@@ -24,7 +23,6 @@ class AddproductEntitiy {
       required this.caloriesUnit,
       required this.expirnationsMonths,
       required this.isOrganic,
-      required this.calories,
       required this.amout,
       required this.image,
       required this.code,
