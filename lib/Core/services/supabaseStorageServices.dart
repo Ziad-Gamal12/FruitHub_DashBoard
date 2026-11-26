@@ -10,10 +10,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class Supabasestorageservices implements StorageServices {
   static const fruitsImagesBucketname = "fruits_images";
   static late Supabase supabase;
-  static initSupabase() async {
+  static Future<void> initSupabase() async {
     supabase = await Supabase.initialize(
       url: supabaseUrl,
-      anonKey: supabaseAnonKey,
+      publishableKey: supaBasepublishableKey,
     );
   }
 
